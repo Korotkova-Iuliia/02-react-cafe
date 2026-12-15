@@ -1,20 +1,14 @@
 import { clsx } from 'clsx';
 import styles from './VoteOptions.module.css';
-import type { Votes, VoteType } from '@/types/votes';
+import type { VoteType } from '@/types/votes';
 
 type VoteOptionsProps = {
-  votes: Votes;
   onVote: (type: VoteType) => void;
   onReset: () => void;
   canReset: boolean;
 };
 
-export function VoteOptions({
-  votes,
-  onVote,
-  onReset,
-  canReset,
-}: VoteOptionsProps) {
+export function VoteOptions({ onVote, onReset, canReset }: VoteOptionsProps) {
   return (
     <div className={styles.container}>
       <button
@@ -22,21 +16,21 @@ export function VoteOptions({
         className={clsx(styles.button, styles.good)}
         onClick={() => onVote('good')}
       >
-        Good {votes.good}
+        Good
       </button>
       <button
         type="button"
         className={clsx(styles.button, styles.neutral)}
         onClick={() => onVote('neutral')}
       >
-        Neutral {votes.neutral}
+        Neutral
       </button>
       <button
         type="button"
         className={clsx(styles.button, styles.bad)}
         onClick={() => onVote('bad')}
       >
-        Bad {votes.bad}
+        Bad
       </button>
 
       {canReset && (

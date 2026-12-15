@@ -35,7 +35,6 @@ export function App() {
     <div className={styles.app}>
       <CafeInfo />
       <VoteOptions
-        votes={votes}
         onVote={addVote}
         onReset={resetVotes}
         canReset={totalVotes > 0}
