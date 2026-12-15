@@ -10,10 +10,10 @@ export function App() {
     neutral: 0,
     bad: 0,
   });
+
   function addVote(type: VoteType) {
     setVotes({ ...votes, [type]: votes[type] + 1 });
-
-    console.log(votes);
+    console.log(votes[type]);
   }
 
   function resetVotes() {
@@ -22,13 +22,17 @@ export function App() {
       neutral: 0,
       bad: 0,
     });
-    console.log('reset');
   }
 
   return (
     <div className={styles.app}>
       <CafeInfo />
-      <VoteOptions votes={votes} onChoose={addVote} onReset={resetVotes} />
+      <VoteOptions
+        votes={votes}
+        onVote={addVote}
+        onReset={resetVotes}
+        canReset={true}
+      />
     </div>
   );
 }
