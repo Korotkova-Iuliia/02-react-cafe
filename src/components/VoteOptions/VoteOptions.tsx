@@ -13,11 +13,12 @@ export function VoteOptions({
   votes,
   onVote,
   onReset,
-  canReset,
+  canReset = true,
 }: VoteOptionsProps) {
   if (votes.good === 0 && votes.neutral === 0 && votes.bad === 0) {
     canReset = false;
   }
+
   return (
     <div className={styles.container}>
       <button
